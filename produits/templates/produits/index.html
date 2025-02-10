@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Home</title>
+</head>
+<body>
+    <main>
+        <section class="app-container">
+            <div class="sidebar">
+                {% include "produits/includes/sidebar.html" %}
+            </div>
+            <div class="app-content">
+                <!-- ====== CONTENT HEADER & ACTIONS ====== -->
+                {% include "produits/includes/content.html" %}
+                <!-- ====== PRODUCT HEADER & ACTIONS ====== -->
+                <div class="products-area-wrapper tableView">
+                    {% include "produits/includes/prodhd.html" %}
+                    {% include "produits/includes/product.html" %}
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

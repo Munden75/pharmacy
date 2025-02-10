@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/adding.css' %}">
+    <title>add product</title>
+</head>
+<body>
+    <main>
+        <section id="add-product">
+            <div class="form-main-wrapper">
+                <div class="form-form-wrapper">
+                    <form action="" method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        {% if messages %}
+                        <ul class="messages">
+                            {% for message in messages %}
+                            <li {% if message.tags %} class="{{message}}" {% endif %} style="color: #ff0000;"> {{message}} </li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+
+                        <div class="form-input-flex">
+                            <div>
+                                <input type="text" name="name" placeholder="Nom du produit" class="form-form-input" required>
+                                <label for="name" class="form-form-label">Nom</label>
+                                {% if errors.name %}
+                                <div class="erros" style="color: #ff0000;"> <p> {{errors.name}} </p></div>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <select name="category" class="form-form-input">
+                                    {% for category in categories  %}
+                                    <option value="{{category.pk}}"> {{category.name}} </option>
+                                    {% endfor %}
+                                </select>
+                                <label for="category" class="form-form-label">Catégorie</label>
+                                {% if errors.category %}
+                                <div class="erros" style="color: #ff0000;"> <p> {{errors.category}} </p></div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="form-input-flex">
+                            <div>
+                                <input type="number" name="quantity" placeholder="Quantité du produit" class="form-form-input" required>
+                                <label for="quantity" class="form-form-label">Quantité</label>
+                                {% if errors.quantity %}
+                                <div class="erros" style="color: #ff0000;"> <p> {{errors.quantity}} </p></div>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <input type="number" name="price" placeholder="Prix du produit" class="form-form-input" required>
+                                <label for="price" class="form-form-label">Prix</label>
+                                {% if errors.price %}
+                                <div class="erros" style="color: #ff0000;"> <p> {{errors.price}} </p></div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="form-textarea">
+                            <textarea name="description" rows="10" placeholder="Description du produit" class="form-form-input"></textarea>
+                            <label for="description" class="form-form-label">Description</label>
+                        </div>
+                        <div class="form-input-flex">
+                            <div>
+                                <input type="date" name="expirydate" class="form-form-input" required>
+                                <label for="date" class="form-form-label">Date d'expiration</label>
+                                {% if errors.expirydate %}
+                                <div class="erros" style="color: #ff0000;"> <p> {{errors.expirydate}} </p></div>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <input type="file" name="pict" class="form-form-input">
+                                <label for="pict" class="form-form-label">Image</label>
+                            </div>
+                        </div>
+                        <input type="submit" value="Ajouter" class="form-btn">
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
