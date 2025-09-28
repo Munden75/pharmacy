@@ -1,0 +1,198 @@
+{% extends 'pharmacy/base.html' %}
+
+{% block title %}Register - PharmaCare{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-user-plus text-primary mb-3" style="font-size: 3rem;"></i>
+                        <h2 class="h4">Create Your Account</h2>
+                        <p class="text-muted">Join PharmaCare for better healthcare</p>
+                    </div>
+                    
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            {% for field, errors in form.errors.items %}
+                                {% for error in errors %}
+                                    <div><strong>{{ field|title }}:</strong> {{ error }}</div>
+                                {% endfor %}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <!-- Personal Information -->
+                        <h6 class="text-primary mb-3">Personal Information</h6>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">First Name *</label>
+                                <input type="text" class="form-control" name="first_name" 
+                                       value="{{ form.first_name.value|default:'' }}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Last Name *</label>
+                                <input type="text" class="form-control" name="last_name" 
+                                       value="{{ form.last_name.value|default:'' }}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Email Address *</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-envelope"></i>
+                                </span>
+                                <input type="email" class="form-control" name="email" 
+                                       value="{{ form.email.value|default:'' }}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-phone"></i>
+                                </span>
+                                <input type="tel" class="form-control" name="phone_number" 
+                                       value="{{ form.phone_number.value|default:'' }}">
+                            </div>
+                        </div>
+                        
+                        <!-- Account Information -->
+                        <h6 class="text-primary mb-3 mt-4">Account Information</h6>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Username *</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                                <input type="text" class="form-control" name="username" 
+                                       value="{{ form.username.value|default:'' }}" required>
+                            </div>
+                            <small class="text-muted">Choose a unique username for your account</small>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Password *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                    <input type="password" class="form-control" name="password1" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Confirm Password *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                    <input type="password" class="form-control" name="password2" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-info small">
+                            <i class="fas fa-info-circle"></i>
+                            Password must be at least 8 characters long and contain both letters and numbers.
+                        </div>
+                        
+                        <!-- Address Information -->
+                        <h6 class="text-primary mb-3 mt-4">Address Information (Optional)</h6>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <textarea class="form-control" name="address" rows="2" 
+                                      placeholder="Street address, apartment, suite, etc.">{{ form.address.value|default:'' }}</textarea>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">City</label>
+                                <input type="text" class="form-control" name="city" 
+                                       value="{{ form.city.value|default:'' }}">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">State</label>
+                                <input type="text" class="form-control" name="state" 
+                                       value="{{ form.state.value|default:'' }}">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">ZIP Code</label>
+                                <input type="text" class="form-control" name="postal_code" 
+                                       value="{{ form.postal_code.value|default:'' }}">
+                            </div>
+                        </div>
+                        
+                        <!-- Terms and Conditions -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label" for="terms">
+                                    I agree to the <a href="#" class="text-primary">Terms and Conditions</a> 
+                                    and <a href="#" class="text-primary">Privacy Policy</a> *
+                                </label>
+                            </div>
+                            
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" id="newsletter">
+                                <label class="form-check-label" for="newsletter">
+                                    Subscribe to our newsletter for health tips and special offers
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid mb-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-user-plus"></i> Create Account
+                            </button>
+                        </div>
+                        
+                        <div class="text-center">
+                            <p class="text-muted">
+                                Already have an account? 
+                                <a href="{% url 'login' %}" class="text-primary text-decoration-none">
+                                    Sign in here
+                                </a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Benefits -->
+            <div class="row mt-4 text-center">
+                <div class="col-md-3 col-6 mb-3">
+                    <i class="fas fa-shipping-fast text-primary mb-2" style="font-size: 2rem;"></i>
+                    <h6>Fast Delivery</h6>
+                    <small class="text-muted">24-hour delivery</small>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <i class="fas fa-shield-alt text-success mb-2" style="font-size: 2rem;"></i>
+                    <h6>Secure</h6>
+                    <small class="text-muted">SSL protected</small>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <i class="fas fa-pills text-info mb-2" style="font-size: 2rem;"></i>
+                    <h6>Quality Assured</h6>
+                    <small class="text-muted">Licensed medicines</small>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <i class="fas fa-user-md text-warning mb-2" style="font-size: 2rem;"></i>
+                    <h6>Expert Support</h6>
+                    <small class="text-muted">24/7 pharmacist</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
